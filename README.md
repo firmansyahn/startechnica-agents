@@ -179,7 +179,7 @@ See the [OpenCode plugin guide](docs/opencode.md) for Windows configuration, usa
 <summary>Antigravity</summary>
 
 ```sh
-git clone https://github.com/firmansyahn/startechnica-agents.git ~/.antigravity/skills/startechnica-agents
+agy plugin install https://github.com/firmansyahn/startechnica-agents
 ```
 
 Update with `git -C ~/.antigravity/skills/startechnica-agents pull`.
