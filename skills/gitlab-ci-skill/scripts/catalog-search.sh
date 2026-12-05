@@ -33,8 +33,12 @@
 #   scripts/catalog-search.sh GITLAB_MAINTAINED STAR_COUNT_DESC 50
 #   scripts/catalog-search.sh UNVERIFIED USAGE_COUNT_DESC 20 terraform
 #
-# No authentication required for public components. Depends only on bash,
-# curl, and sed.
+# Runs through glab against the GitLab instance glab resolves: GITLAB_HOST when
+# set, else the current repository's remote, else gitlab.com. A self-managed
+# instance has its own catalog, and `include: component:` takes components
+# from the same instance, so search the instance the project lives on; set
+# GITLAB_HOST=gitlab.com to browse the public catalog. Needs glab logged in to
+# that host (glab auth login). Depends only on bash and glab.
 
 set -uo pipefail
 
@@ -50,8 +54,8 @@ case "$LIMIT" in
     ;;
 esac
 
-if ! command -v curl >/dev/null 2>&1; then
-  echo "ERROR: curl is required but not installed." >&2
+if ! command -v glab >/dev/null 2>&1; then
+  echo "ERROR: glab is required but not installed (https://gitlab.com/gitlab-org/cli#installation)." >&2
   exit 2
 fi
 
@@ -59,18 +63,11 @@ fi
 # variables, not shell variables.
 QUERY='query getCatalogResources($verificationLevel: CiCatalogResourceVerificationLevel, $sortValue: CiCatalogResourceSort, $first: Int, $searchTerm: String) { ciCatalogResources(verificationLevel: $verificationLevel, sort: $sortValue, first: $first, search: $searchTerm) { nodes { name fullPath description topics last30DayUsageCount starCount archived versions(first: 1) { nodes { name } } } pageInfo { hasNextPage } } }'
 
-# Build the variables JSON. Conditionally include searchTerm.
-if [ -z "$SEARCH" ]; then
-  VARIABLES="{\"first\":$LIMIT,\"verificationLevel\":\"$VERIFICATION\",\"sortValue\":\"$SORT\"}"
-else
-  # JSON-escape backslashes and double quotes in the search term.
-  SAFE_SEARCH=$(printf '%s' "$SEARCH" | sed 's/\\/\\\\/g; s/"/\\"/g')
-  VARIABLES="{\"first\":$LIMIT,\"verificationLevel\":\"$VERIFICATION\",\"sortValue\":\"$SORT\",\"searchTerm\":\"$SAFE_SEARCH\"}"
+# glab api graphql sends every field except query as a GraphQL variable;
+# -F types the integer, -f keeps the enums and the search term as strings.
+ARGS=(-f "query=$QUERY" -F "first=$LIMIT" -f "verificationLevel=$VERIFICATION" -f "sortValue=$SORT")
+if [ -n "$SEARCH" ]; then
+  ARGS+=(-f "searchTerm=$SEARCH")
 fi
 
-BODY="{\"operationName\":\"getCatalogResources\",\"variables\":$VARIABLES,\"query\":\"$QUERY\"}"
-
-curl --silent --show-error --fail \
-  -X POST "https://gitlab.com/api/graphql" \
-  -H 'Content-Type: application/json' \
-  -d "$BODY"
+glab api graphql "${ARGS[@]}"

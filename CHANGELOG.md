@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.7.3
+
+Self-hosted GitLab:
+
+- [gitlab-ci-skill](skills/gitlab-ci-skill/SKILL.md) 0.1.2: `scripts/catalog-search.sh` queries the CI/CD catalog through `glab api graphql` on the instance glab resolves (`GITLAB_HOST`, else the repository's remote, else gitlab.com) instead of `curl` to gitlab.com. A self-managed instance gets its own catalog. `references/catalog.md` explains why: `include: component:` takes components from the same instance, and a gitlab.com component must be mirrored first. `scripts/verify.sh` asks `glab repo view` for the project when the remote's hostname has no "gitlab" in it.
+- [gitlab-mr](skills/gitlab-mr/SKILL.md) 0.2.4: on a self-hosted instance, skip `gitlab-babysit-mr`'s `pipeline_status.sh`, which parses only gitlab.com MR URLs, and read the pipeline with `glab api` instead. The fix is proposed upstream as [gitlab-org/ai/skills!250](https://gitlab.com/gitlab-org/ai/skills/-/merge_requests/250).
+
 ## v1.7.2
 
 - [gitlab-mr](skills/gitlab-mr/SKILL.md) 0.2.3: in Claude Code the skill runs on Sonnet (`model: sonnet`); other harnesses ignore the field. The description guidance follows the updated `gitlab-mr-description`. Upstream's template order replaces the old "`Default.md` wins" rule. In a public project, production evidence is a query, a time range and a count, not internal dashboard links. Screenshots are uploaded with `glab api`, never with `curl`.

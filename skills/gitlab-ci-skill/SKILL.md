@@ -6,7 +6,7 @@ license: MIT
 compatibility: Designed for coding agents and repositories using Git.
 metadata:
   author: firmansyahn
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Gitlab Ci Skill (team)

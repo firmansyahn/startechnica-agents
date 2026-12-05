@@ -1,6 +1,6 @@
 {
   "name": "startechnica-agents",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "description": "Startechnica agent skills with an OpenCode plugin entrypoint",
   "license": "MIT",
   "type": "module",

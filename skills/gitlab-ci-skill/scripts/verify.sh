@@ -187,6 +187,15 @@ resolve_glab_project() {
       return 0
     fi
   fi
+  # A self-managed host without "gitlab" in its name (git.example.com): ask
+  # glab, which knows the hosts it is logged in to.
+  if [ "$have_glab" = 1 ]; then
+    stripped="$(glab repo view -F json 2>/dev/null | grep -o '"path_with_namespace": *"[^"]*"' | head -1 | sed -E 's/.*"([^"]*)"$/\1/')"
+    if [ -n "$stripped" ]; then
+      echo "$stripped"
+      return 0
+    fi
+  fi
   echo ""
 }
 
