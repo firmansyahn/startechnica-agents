@@ -9,7 +9,7 @@
    - fetchers in pages → `src/services/<domain>/` (`nextjs-data`).
 3. **Confirm with the user** before moving anything when the project has no documented layout, or when the map changes its public import paths. Leave folders the project documents on purpose.
 4. **Add aliases first**, keeping the old ones working, so moves don't break imports.
-5. **Move one folder kind per commit** (`git mv`, then update imports with the editor's or a codemod's rename, not a blind find-and-replace), running `yarn tsc --noEmit` and the affected tests after each. Use the project's refactoring tooling (a code graph's `rename`, the IDE's move) when it has one.
+5. **Move one folder kind per commit** (`git mv`, then update imports with the editor's or a codemod's rename, not a blind find-and-replace; the language server finds every importer, `nextjs-typescript-lsp`), running `yarn tsc --noEmit` and the affected tests after each. Use the project's refactoring tooling (a code graph's `rename`, the IDE's move) when it has one.
 6. **Remove the old aliases**, add the enforcement test and the `AGENTS.md` section last, once the tree passes it.
 
 Report the map, what moved, and anything left as is (with the reason) at the end.
