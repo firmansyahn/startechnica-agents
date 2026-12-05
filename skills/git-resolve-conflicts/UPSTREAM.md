@@ -1,6 +1,6 @@
 # Upstream
 
-Part of this skill is absorbed from tailcallhq/forgecode (upstream name `resolve-conflicts`), at [pinned commit `ee249082ac90a78b927e93333dfe5be6aba7d47d`](https://github.com/tailcallhq/forgecode/tree/ee249082ac90a78b927e93333dfe5be6aba7d).
+Part of this skill is absorbed from tailcallhq/forgecode (upstream name `resolve-conflicts`), at [pinned commit `ee249082ac90a78b927e93333dfe5be6aba7d47d`](https://github.com/tailcallhq/forgecode/tree/ee249082ac90a78b927e93333dfe5be6aba7d47d).
 
 - Commit: `ee249082ac90a78b927e93333dfe5be6aba7d47d` (2025-11-27)
 - License: Apache License 2.0 (see `LICENSE`)

@@ -7,7 +7,7 @@ license: MIT
 compatibility: Designed for Claude Code, Codex, OpenCode, oh-my-pi or similar harness, and for git repositories hosted on GitLab.
 metadata:
   author: firmansyahn
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # Merge requests: the team's overlay
@@ -36,7 +36,8 @@ Related team skills: `git-worktree` (where the branch lives; cleanup after the m
 - **Title in Conventional Commits** (`feat(<scope>): ...`), like the commits. Upstream's glab says GitLab itself uses capitalised subjects without a type; it also says to follow the repo's own convention, which here is Conventional Commits (`git-commit`).
 - **Description: `gitlab-mr-description`**, with these differences:
   - Diff against the MR's target (`git diff origin/<base>...HEAD`), not upstream's `origin/HEAD`, which is often `main`.
-  - The project's `.gitlab/merge_request_templates/Default.md` wins when it exists; otherwise upstream's template.
+  - Template: as upstream says, the live description when the MR has one, else the project's most specific template in `.gitlab/merge_request_templates/`, then `Default.md`, and upstream's own template only when the project has none.
+  - Production results: upstream's Kibana and Mimir examples are GitLab.com's. Link the project's own logs and dashboards, but in a public project those URLs are internal: give the query, the time range and the count instead (`mr-no-internal-details-public`). Upload screenshots with `glab api`, never upstream's `curl` fallback (`mr-glab-for-gitlab`).
   - Always fill **how it was checked**: the tests and checks run (name them), the pages looked at, and what was *not* checked, including manual CI jobs not run. Upstream omits sections without evidence; this one is never omitted.
   - Reference issues by full URL, as `glab` asks. Write the body to a file first and pass it with `--description "$(cat <file>)"`, by its literal path, so `guard-public-text.mjs` can read it.
 

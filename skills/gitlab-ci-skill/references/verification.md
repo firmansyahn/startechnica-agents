@@ -13,7 +13,7 @@ The happy path stays in `SKILL.md` (the "Verifying generated YAML" section and w
 | `simulate` | `glci run --simulate -f FILE` | 5 to 30s | yes | optional | full execution plan, artifact flow, variable interpolation, expanded matrix. Scripts echoed, services skipped, dummy artifacts |
 | `run` | `glci run [job...] -f FILE` | 30s to minutes | yes | yes for components | image pulls, service startup, script runtime, cache, artifact upload, real outputs |
 
-Each tier is a strict superset of the one above it. If `simulate` passes, `lint` and `show` would also pass; the converse is not true.
+The commands check different things: `show` can render a configuration that `lint` rejects. The recommended `auto` tier therefore runs `lint`, then `show`, and stops on either failure. It proceeds to `simulate` only when Docker is reachable and the repository has commits.
 
 ## Tier selection by change type
 
@@ -46,10 +46,10 @@ For Workflow 2 (adding one job or swapping a component), the most useful increme
 | Exit | Meaning | Skill action |
 |---|---|---|
 | 0 | Verification passed at the requested tier | Present the YAML to the user |
-| 1 | YAML or runtime problem (the configuration or scripts are wrong) | Surface the error verbatim, classify per the table above, propose a fix |
-| 2 | Environment problem (missing tool, Docker down, missing opt-in flag) | Surface what's missing, recommend a fix (install glci, start Docker, pass `--confirm-docker`), do not retry the same command |
+| Nonzero | A verification command failed; its status is preserved | Read stderr, identify the failed command and propose a fix |
+| 2 from the wrapper itself | Setup problem (missing tool, Docker down, missing opt-in flag) | Surface what's missing and recommend a fix |
 
-Distinguish exit 1 from exit 2 before reporting to the user. Exit 1 is "your YAML has a bug"; exit 2 is "the verifier could not run."
+Do not classify the failure from the exit code alone. For example, `glci lint` and `glci show` also exit 2 for malformed YAML. Report their diagnostic instead of telling the user to repair the environment.
 
 ## Output parsing
 
@@ -108,7 +108,7 @@ Concrete templates the agent should mirror when reporting that a tier was skippe
 
 #### Docker not reachable (most common, from `verify.sh auto`)
 
-> Lint and show passed; the YAML is structurally correct.
+> Local lint and pipeline graph checks passed.
 >
 > Two tiers didn't run:
 > - `glci run --simulate` would have caught artifact-flow regressions and variable interpolation bugs.

@@ -1,8 +1,8 @@
 # Upstream
 
-Vendored from MongoDB's official agent skills: https://github.com/mongodb/agent-skills/tree/d649b461ece46f485f86f069d4220e61e6df68f6/skills/mongodb-schema-design
+Vendored from MongoDB's official agent skills: https://github.com/mongodb/agent-skills/tree/967cbea1a51e6b9387304e1e88ebf57151207c70/skills/mongodb-schema-design
 
-- Commit: `d649b461ece46f485f86f069d4220e61e6df68f6` (2026-11-16)
+- Commit: `967cbea1a51e6b9387304e1e88ebf57151207c70` (2026-11-25)
 - License: Apache-2.0, MongoDB, Inc. (the repository's `LICENSE`, copied here as `LICENSE`)
 - Local changes: none. The repository's licence file is copied into this folder, since upstream keeps one licence at the repository root. Team conventions that differ (the Go driver, indexes declared in code, tests against a real server, no MCP writes from an agent) live in the team skill `go-mongodb`, not here.
 
