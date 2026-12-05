@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.8.1
+
+- [go-gopls](skills/go-gopls/SKILL.md) 0.2.1: Claude Code's `LSP` tool needs only the `gopls-lsp` plugin. The `ENABLE_LSP_TOOL=1` step is gone, because Claude Code turns the tool on when a language-server plugin is installed.
+
 ## v1.8.0
 
 - New skill [nextjs-typescript-lsp](skills/nextjs-typescript-lsp/SKILL.md): type-aware navigation and diagnostics for TypeScript and JavaScript through a language server. It picks the server by the project's TypeScript major: typescript-language-server for 6 and older, the native `tsc --lsp --stdio` for 7 and later, where the official Claude Code plugin fails to start. It covers the setup for Claude Code (including a local plugin for TypeScript 7), OpenCode and oh-my-pi, and the read and edit workflows. It also records two gaps: Claude Code shows no diagnostics after an edit with the TypeScript 7 server, and tsserver plugins such as Next.js's don't run on it. [nextjs-how-to](skills/nextjs-how-to/SKILL.md) routes to it, and [nextjs-app-structure](skills/nextjs-app-structure/SKILL.md)'s migration steps name it.
