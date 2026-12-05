@@ -146,6 +146,8 @@ The Catalog is queryable via GraphQL. The skill bundles a bash script that wraps
 scripts/catalog-search.sh [VERIFICATION] [SORT] [LIMIT] [SEARCH]
 ```
 
+It runs through `glab api graphql`, so it asks the instance glab resolves (`GITLAB_HOST`, else the repository's remote, else gitlab.com) and needs glab logged in there. On a self-managed instance it searches that instance's own catalog: `include: component:` takes components from the same instance (`$CI_SERVER_FQDN`), and a gitlab.com component is used there only after it has been mirrored to the instance. Set `GITLAB_HOST=gitlab.com` to browse the public catalog, for example to find a component worth mirroring.
+
 It returns raw GraphQL JSON. Parse it with `jq` or any other JSON tool to extract the fields you need: `name`, `fullPath`, `description`, `topics`, `last30DayUsageCount`, `starCount`, `archived`, and the latest release tag under `versions.nodes[0].name`.
 
 The script accepts all four `verificationLevel` values: `GITLAB_MAINTAINED` (default), `GITLAB_PARTNER_MAINTAINED`, `VERIFIED_CREATOR_MAINTAINED`, `UNVERIFIED`. Useful sort orders: `USAGE_COUNT_DESC` (default), `LATEST_RELEASED_AT_DESC`, `STAR_COUNT_DESC`, `NAME_ASC`.

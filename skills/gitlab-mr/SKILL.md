@@ -7,7 +7,7 @@ license: MIT
 compatibility: Designed for Claude Code, Codex, OpenCode, oh-my-pi or similar harness, and for git repositories hosted on GitLab.
 metadata:
   author: firmansyahn
-  version: "0.2.3"
+  version: "0.2.4"
 ---
 
 # Merge requests: the team's overlay
@@ -72,6 +72,7 @@ glab api projects/:id/merge_requests/<iid> | jq '{sha, detailed_merge_status, pi
 
 - **"Master broken" means the MR's target is broken.** Check the same job on the target branch's latest pipeline (`glab ci list --ref <base>`); if it fails there too, it isn't this MR. Its `search_known_issues.sh` defaults to `gitlab-org/gitlab` and the "master broken" label: pass our project (`scripts/search_known_issues.sh "<job or test name>" <group>/<project>`) and expect no such label.
 - **No Duo Developer.** Skip the `@duo-developer-gitlab-org` delegation; go straight to its local fallback: fix lint in the worktree (`yarn lint --fix`, `gofmt -w`, `go vet`), run the check again, and push a new commit (no amend, no force-push, as upstream says).
+- **On a self-hosted instance, skip its `pipeline_status.sh`.** The script strips only `https://gitlab.com/` from the MR URL, so for any other host the project path keeps the host and it reports "No pipeline found". Read the pipeline with the `glab api` call above and the failed jobs with `glab api projects/:id/pipelines/<id>/jobs?scope[]=failed` instead.
 - **Runner and infrastructure failures** (`runner_system_failure`, pull or timeout errors) are retried like FLAKY, and named as infrastructure in the report.
 - **It stops at green; it never merges.** Merging is section 4, with its checks. Manual jobs with `allow_failure: true` stay ignored, as upstream does.
 
