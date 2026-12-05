@@ -1,12 +1,12 @@
 ---
 name: agent-skills-release
-description: "Use when publishing a new version of this library of agent skills: choosing the bump (minor for a new skill or rule, patch for fixes and wording), setting the version in every plugin manifest through the version script, merging the pull request with the lint green, tagging the merge commit, creating the GitHub release with gh, how downstream projects sync their copy to the new tag, and staging a team skill for the Skillshare registry (skills.omp.sh) without the frontmatter field its packer rejects."
+description: "Use when publishing a new version of this library of agent skills: choosing the bump (minor for a new skill or rule, patch for fixes and wording), setting the version in every plugin manifest through the version script, merging the pull request with the lint green, tagging the merge commit, creating the GitHub release with gh, how downstream projects sync their copy to the new tag, and staging a team skill for the Skillshare registry (skills.omp.sh) without the frontmatter fields its packer rejects."
 user-invocable: true
 license: MIT
 compatibility: Designed for Claude Code, Codex, OpenCode, oh-my-pi or similar harness, and for this repository.
 metadata:
   author: firmansyahn
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Releasing the skills
@@ -66,7 +66,7 @@ A downstream copy is never edited by hand; a local difference goes into a skill 
 
 ## 5. Skillshare (skills.omp.sh)
 
-The omp agent installs skills from the Skillshare registry. omp's packer rejects the `user-invocable` frontmatter field the team's skills carry for Claude Code, so a skill is staged without that field first — the repository copy is never touched:
+The omp agent installs skills from the Skillshare registry. omp's packer rejects the Claude Code-only frontmatter fields `user-invocable` and `model` that team skills may carry, so a skill is staged without them first — the repository copy is never touched:
 
 ```sh
 bash <this skill>/scripts/pack-for-skillshare.sh <skill-name> --keep
@@ -83,4 +83,4 @@ Publishing needs a Skillshare token (`omp skill token`), and the published name 
 - [ ] Every touched skill's `metadata.version` is bumped; a new skill starts at `0.1.0`
 - [ ] The merge commit is tagged `v<version>` and the GitHub release is published with notes
 - [ ] Downstream projects are told to sync to the new tag
-- [ ] Skillshare: only team skills, staged without `user-invocable`, dry-run validated before publishing
+- [ ] Skillshare: only team skills, staged without `user-invocable` and `model`, dry-run validated before publishing
