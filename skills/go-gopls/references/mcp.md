@@ -51,9 +51,8 @@ Claude Code's built-in editor-style integration — a different mechanism from t
 
 **Enabling it:**
 
-1. Set the environment variable `ENABLE_LSP_TOOL=1` (off by default).
-2. Install `gopls` (`go install golang.org/x/tools/gopls@latest`).
-3. Install the official `gopls-lsp@claude-plugins-official` marketplace plugin to wire `gopls` as the Go language server backing the tool.
+1. Install `gopls` (`go install golang.org/x/tools/gopls@latest`).
+2. Install the official `gopls-lsp@claude-plugins-official` marketplace plugin to wire `gopls` as the Go language server backing the tool.
 
 **Operations**, all keyed by `line`/`character` rather than name/path:
 
