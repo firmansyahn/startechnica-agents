@@ -5,7 +5,7 @@ Use this skeleton. Wrap long sections in `<details><summary>` so reviewers can s
 ```markdown
 ## Summary
 
-Part of #<issue>. Split from !<parent-mr-url> (if applicable).
+Part of <issue URL>. Split from <parent MR URL> (if applicable).
 
 <One sentence: what the MR adds or fixes, and why.>
 
@@ -70,6 +70,25 @@ For each alternative tried and rejected:
 | Flag | Type | Scope | Default | Purpose |
 |------|------|-------|---------|---------|
 | `<flag_name>` | `wip` | … | off | … |
+
+## Production results (omit unless the MR reports GitLab.com behavior)
+
+<Data source> from <start UTC> to <end UTC>:
+
+- **<Result>.** <Why, and whether the change caused it.> [Kibana: <what the link shows>](<Discover URL with the fixed range>)
+
+  <details>
+  <summary>Kibana, <start UTC> to <end UTC>: <count> <what was counted></summary>
+
+  ![<what the screenshot shows>](/uploads/<secret>/<file>.png)
+
+  </details>
+
+- **<Result> (not checked):** [Kibana: <what the link shows>](<Discover URL with the fixed range>). <Why it wasn't run; the author confirms the count and adds the screenshot.>
+- **Metrics (not checked):** [Grafana Explore on `<data source>`](<Explore URL>), query:
+  ```promql
+  <query>
+  ```
 
 ## Local testing
 

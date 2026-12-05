@@ -3,7 +3,7 @@
 ## Summary
 
 - One sentence. Imperative ("Adds …", not "This MR adds …").
-- Include the parent issue number as `#NNN` only in the prose — use a full URL when linking anywhere that renders outside GitLab (related section, commit body).
+- Link the parent issue by full URL, also in the prose. A bare `#NNN` resolves against the project the text is posted in, and shows as plain text outside GitLab.
 - If the MR is gated behind a WIP feature flag, say so explicitly and note it is **off by default in production**.
 
 ## Approach
@@ -24,6 +24,21 @@ Only include this section if the MR adds or changes queries. When you do:
 
 - WIP flags are **off by default in production** and **on by default in the test environment**. Both facts should be visible somewhere in the description.
 - The local testing matrix must cover the disabled state explicitly, because the disabled path is the production default before rollout.
+
+## Production evidence for results and observations
+
+Use this when the description reports how code behaves on GitLab.com, for example a flag removal, a rollout result, or a regression claim.
+
+- Back every result or observation with a link that shows it: Kibana for logs, Grafana or Mimir for metrics. One link per claim, next to the claim.
+- When a link isn't possible, give the query and where to run it: the KQL and the data view, or the PromQL and the data source (for example `mimir-gitlab-gprd` in Grafana Explore).
+- Use a fixed absolute time range (`from:'2026-11-02T17:04:00.000Z',to:'…'`), not `now-7d`, so the link keeps showing the same rows. State the range in the text.
+- Re-run each count on the linked range before posting, and write the number you got. Don't carry numbers over from an earlier query with a different range or field.
+- Mark any link or query you couldn't run yourself (Kibana, Grafana or Mimir) as `not checked`, and leave out the count. Don't write a number you didn't get on the linked range.
+- Explain every non-zero result: what it is, why it is or isn't caused by the change, and the evidence (a backtrace frame, a before-and-after baseline over the same length of time).
+- Attach a screenshot of each Kibana result, each in its own `<details>` block with a `<summary>` that states the range and the count. Kibana keeps about 30 days of logs, so a fixed-range link shows fewer rows as they age out, and the screenshot is what keeps the evidence. If you have no browser session on Kibana, leave the screenshot out, mark the result `not checked`, and ask the author to add it.
+  - Before capturing, wait until the search has finished: the button next to the time picker reads **Refresh**, not **Cancel**. An unfinished search can show "No results" early.
+  - In a public MR, show only the columns the claim needs (for example `json.time` and `json.exception.class`). Message columns can contain internal hostnames, IP addresses or project names.
+  - Upload with `glab api projects/:fullpath/uploads --form file=@<path>` and paste the `markdown` value it returns. Use `--form`, not `-F`: `-F` sends JSON, and GitLab answers HTTP 400. If `glab api --help` lists no `--form` (older glab), use `curl --fail --header "PRIVATE-TOKEN: $GITLAB_TOKEN" --form "file=@<path>" "https://gitlab.com/api/v4/projects/<id>/uploads"`.
 
 ## Local testing matrix conventions
 

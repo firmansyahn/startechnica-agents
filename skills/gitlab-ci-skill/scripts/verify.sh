@@ -2,7 +2,7 @@
 # Verify a .gitlab-ci.yml file across glci's verification ladder.
 # Usage: ./verify.sh [-f FILE] [--project G/P] <tier> [tier-args...]
 #
-# Tiers (each catches more than the previous):
+# Tiers (auto combines lint and show before optional simulation):
 #   auto                          - lint + show, plus simulate when Docker is
 #                                   reachable. The recommended default.
 #   lint                          - glci lint (offline). Falls back to
@@ -26,8 +26,8 @@
 #
 # Exit codes:
 #   0   Verification passed
-#   1   Verification failed (YAML or runtime problem; see stderr)
-#   2   Environment problem (missing tool, Docker down, missing opt-in flag)
+#   Nonzero child statuses are preserved; read stderr for the cause.
+#   2   Also used for wrapper setup errors (missing tool, Docker, or opt-in)
 
 set -uo pipefail
 
@@ -266,10 +266,9 @@ case "$TIER" in
     # Workflows 2 and 3 should call run directly against a specific job with
     # --reuse-artifacts.
     require_glci
-    # glci show parses and lints the YAML implicitly; no separate lint call.
-    if ! glci show -f "$FILE"; then
-      exit $?
-    fi
+    # show can render a config that lint rejects, so run both checks.
+    glci lint --quiet -f "$FILE" || exit $?
+    glci show -f "$FILE" || exit $?
     if ! docker_reachable; then
       echo "" >&2
       echo "Docker not reachable; stopped after show. Lint and show passed." >&2

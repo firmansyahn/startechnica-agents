@@ -1,8 +1,8 @@
 # Upstream
 
-Vendored unchanged from ClickHouse's official agent skills: https://github.com/ClickHouse/agent-skills/tree/d3b2b5ba43a8b80c2d08858b68d53edc701b5ace/skills/clickhouse-best-practices
+Vendored unchanged from ClickHouse's official agent skills: https://github.com/ClickHouse/agent-skills/tree/0d6915c5bfff79282e40e424394e9691cafd488d/skills/clickhouse-best-practices
 
-- Commit: `d3b2b5ba43a8b80c2d08858b68d53edc701b5ace` (2026-11-02)
+- Commit: `0d6915c5bfff79282e40e424394e9691cafd488d` (2026-11-24)
 - License: Apache License 2.0, ClickHouse Inc (the repository's `LICENSE`, copied here as `LICENSE`, with its `NOTICE` beside it)
 - Local changes: none to the skill's files. `LICENSE` and `NOTICE` come from the repository root, since upstream keeps them there and not in the skill folder; this file is added.
 
