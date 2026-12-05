@@ -1,5 +1,26 @@
 # Changelog
 
+## v1.7.2
+
+- [gitlab-mr](skills/gitlab-mr/SKILL.md) 0.2.3: in Claude Code the skill runs on Sonnet (`model: sonnet`); other harnesses ignore the field. The description guidance follows the updated `gitlab-mr-description`. Upstream's template order replaces the old "`Default.md` wins" rule. In a public project, production evidence is a query, a time range and a count, not internal dashboard links. Screenshots are uploaded with `glab api`, never with `curl`.
+- [agent-skills-release](skills/agent-skills-release/SKILL.md) 0.2.2: `pack-for-skillshare.sh` strips `model` as well as `user-invocable`, because omp's Skillshare packer rejects both.
+- Upstream skills updated to their latest commits:
+  - `clickhouse-best-practices` 0.5.0 adds five native text-index rules (`query-index-text-*`) and two text-search references.
+  - `mongodb-schema-design` and `mongodb-query-optimizer`: doc links only.
+  - `gitlab-mr-description` starts from the MR's live description, picks the most specific project template, links issues by full URL and adds a production-evidence section.
+  - [nextjs-dev-loop](skills/nextjs-dev-loop/SKILL.md) 0.2.1 checks a link's prefetched UI with the Navigation Inspector or Playwright's `instant()`.
+  - [gitlab-ci-skill](skills/gitlab-ci-skill/SKILL.md) 0.1.1: `verify.sh auto` runs lint before show and keeps the failing command's exit status.
+- [git-resolve-conflicts](skills/git-resolve-conflicts/SKILL.md) 0.1.1 fixes the truncated pinned-commit link in its `UPSTREAM.md`.
+- README: Antigravity installs with `agy plugin install`, and OpenCode loads the plugin from the Git URL.
+
+## v1.7.0
+
+- New skill [go-gopls](skills/go-gopls/SKILL.md): semantic code intelligence for Go through gopls (the MCP server, the harness's built-in language-server integration, or the CLI), with setup for Claude Code, OpenCode and oh-my-pi. It absorbs samber/cc-skills-golang `golang-gopls`. [go-how-to](skills/go-how-to/SKILL.md) routes to it, and the skip lists in six absorbed Go skills no longer name `golang-gopls`.
+
+## v1.6.0
+
+- Several agents on one repository: [git-worktree](skills/git-worktree/SKILL.md) gains four rules (`wt-disjoint-files`, `wt-one-owner-for-hot-files`, `wt-sync-with-base`, `wt-no-merge-loop`) and a section on planning the split, syncing with the base and merging one branch at a time. `scan.sh` gains a `wt-disjoint-files` check that compares the changes in every pair of worktrees. [git-how-to](skills/git-how-to/SKILL.md) and [gitlab-mr](skills/gitlab-mr/SKILL.md) route to the new guidance.
+
 ## v1.5.0
 
 - [go-kafka](skills/go-kafka/SKILL.md) 0.2.0: every Kafka client logs in. The new `kafka-authenticated-connection` rule (CRITICAL) makes SASL required in every environment, keeps TLS optional, and allows PLAIN only over TLS; the settings check refuses an empty mechanism. The new `kafka-client-id` rule (MEDIUM) requires every client to send the service's name as its client ID. The new `kafka-stable-consumer-group` rule (HIGH) gives every consumer of work a fixed group ID of its own from the settings, and allows no group only for a deliberate broadcast consumer with an explicit start offset. The `kafka` settings block becomes a shared connection (`tls` block with mTLS, `sasl` with `password` or `password_file`, a per-pod `instance` from `-kafka-instance`) plus a `producer` block and named `consumers` (group, topics, a required `start`, `broadcast`, `static_membership`, retries and a dead-letter topic), with `ProducerOpts`, `ConsumerOpts` and `TransactionalID` built from it; the new [references/config.md](skills/go-kafka/references/config.md) holds the code and its tests. Tests log in too (`kfake` with SASL, Redpanda with SASL), and `scan.sh` checks the new rules.
