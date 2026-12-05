@@ -1,12 +1,12 @@
 ---
 name: nextjs-how-to
-description: "Use at the start of any Next.js App Router work when it isn't clear which skill applies, or when a task spans several: starting a new app, building a feature end to end, onboarding to the team's Next.js conventions, asking 'what are our rules for Next.js' or 'how do I review this Next.js change'. Routes to the focused nextjs-* skills (structure, data, BFF, forms, UI, logging, security, end-to-end tests, deploy, package manager, new app, upgrading an old app), go-nextjs-api-contract, the OAuth skills and team-maintained skills adapted from Next.js upstream (nextjs-dev-loop for verifying edits in a running dev server, next-bundle-optimizer for bundle audits), and lists the few rules every Next.js skill assumes."
+description: "Use at the start of any Next.js App Router work when it isn't clear which skill applies, or when a task spans several: starting a new app, building a feature end to end, onboarding to the team's Next.js conventions, asking 'what are our rules for Next.js' or 'how do I review this Next.js change'. Routes to the focused nextjs-* skills (structure, data, BFF, forms, UI, logging, security, end-to-end tests, deploy, package manager, new app, upgrading an old app, the TypeScript language server), go-nextjs-api-contract, the OAuth skills and team-maintained skills adapted from Next.js upstream (nextjs-dev-loop for verifying edits in a running dev server, next-bundle-optimizer for bundle audits), and lists the few rules every Next.js skill assumes."
 user-invocable: true
 license: MIT
 compatibility: Designed for Claude Code, Codex, OpenCode, oh-my-pi or similar harness, and for Next.js apps.
 metadata:
   author: firmansyahn
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # Next.js: which skill to open
@@ -35,6 +35,7 @@ This skill only routes. Each skill below is focused on one topic and owns its pa
 | Playwright: sign-in state, backend mocks, screenshots, accessibility scans | [nextjs-e2e](../nextjs-e2e/SKILL.md) | `e2e-` | yes |
 | Docker image, one image for every environment, probes, replicas, CI pipeline | [nextjs-deploy](../nextjs-deploy/SKILL.md) | | |
 | Signing users in (OAuth client) or running an authorization server | [oauth-client](../oauth-client/SKILL.md), [oauth-server](../oauth-server/SKILL.md) | `sec-oauth-*`, `oauth-` | |
+| Go to a definition, find references or implementations, read a type, get diagnostics after an edit (the TypeScript language server, matched to the project's TypeScript major) | [nextjs-typescript-lsp](../nextjs-typescript-lsp/SKILL.md) | | |
 | Check that an edit works in the running `next dev` app (`/_next/mcp` plus a driven browser) | [nextjs-dev-loop](../nextjs-dev-loop/SKILL.md) (team-adapted from Next.js) | | |
 | Audit or shrink client bundles and initial-load work (`next analyze`) | [next-bundle-optimizer](../next-bundle-optimizer/SKILL.md) (team-adapted from Next.js) | | |
 | The Go service behind the app | `go-how-to` | | |
