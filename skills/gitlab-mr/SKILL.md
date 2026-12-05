@@ -2,11 +2,12 @@
 name: gitlab-mr
 description: "Team overlay on GitLab's agent skills: read it with gitlab-glab (the glab CLI: MRs, notes, pipelines, API), gitlab-mr-description (the description), git-mr-adversarial-review (a review posted to the MR), gitlab-pipeline-watch (waiting for a pipeline), gitlab-babysit-mr (nursing a failed pipeline to green) and gitlab-stacked-mrs (stacks) whenever you open, describe, review, check or merge a merge request, or are asked to ship, land or merge a branch; and for when to use ce-code-review (the deep review) instead. It sets what those skills leave to the project: MRs target the branch the work was cut from (passed explicitly) with Conventional Commits titles, visibility is checked before anything is posted, an MR merges only when its own head pipeline passed for its current sha (never glab's --auto-merge, which merges at once when GitLab sees no running pipeline), MRs without a pipeline, stacked MRs after the base merges, and cleanup via git-worktree. Includes a hook that refuses an unsafe glab mr merge."
 user-invocable: true
+model: sonnet
 license: MIT
 compatibility: Designed for Claude Code, Codex, OpenCode, oh-my-pi or similar harness, and for git repositories hosted on GitLab.
 metadata:
   author: firmansyahn
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Merge requests: the team's overlay

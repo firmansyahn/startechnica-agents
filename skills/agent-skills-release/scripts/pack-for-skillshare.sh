@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # pack-for-skillshare.sh: stage a team skill for the Skillshare registry (skills.omp.sh).
-# omp's packer rejects the "user-invocable" frontmatter field, which the team's skills carry
-# for Claude Code; this script copies the skill to a staging directory without that field,
-# leaving the repository copy untouched, and prints the omp command to run.
+# omp's packer rejects the Claude Code-only frontmatter fields "user-invocable" and "model",
+# which team skills may carry; this script copies the skill to a staging directory without
+# them, leaving the repository copy untouched, and prints the omp command to run.
 #
 # Usage: bash <this skill>/scripts/pack-for-skillshare.sh <skill-name> [--keep]
 #   <skill-name>  folder under skills/ (e.g. git-commit)
@@ -28,9 +28,9 @@ STAGE="$(mktemp -d)"
 trap '[ "$KEEP" = 1 ] || rm -rf "$STAGE"' EXIT
 cp -R "$SRC/." "$STAGE/"
 
-# Strip the field omp's packer rejects; keep everything else byte for byte.
-sed -i '/^user-invocable:/d' "$STAGE/SKILL.md"
-grep -q '^user-invocable:' "$STAGE/SKILL.md" && { echo "failed to strip user-invocable" >&2; exit 1; }
+# Strip the fields omp's packer rejects; keep everything else byte for byte.
+sed -i -e '/^user-invocable:/d' -e '/^model:/d' "$STAGE/SKILL.md"
+grep -Eq '^(user-invocable|model):' "$STAGE/SKILL.md" && { echo "failed to strip user-invocable/model" >&2; exit 1; }
 
 echo "staged: $STAGE"
 echo "validate:  omp skill publish $STAGE --dry-run"
